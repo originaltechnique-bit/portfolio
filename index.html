@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Template</title>
+  <meta name="description" content="A polished personal portfolio template with hero, about, skills, projects, and contact sections.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👤</text></svg>">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #06b6d4;
+      --muted: #94a3b8;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg); color: #e6eef6; line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 24px; }
+
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+    .logo { font-size: 1.5rem; font-weight: 700; }
+    nav a { margin-left: 16px; font-weight: 500; }
+
+    .hero { display: flex; flex-direction: column; gap: 16px; text-align: center; margin-bottom: 60px; }
+    .hero h1 { font-size: 2.5rem; margin: 0; }
+    .hero p { color: var(--muted); font-size: 1.1rem; }
+    .btn { background: var(--accent); color: #0f172a; padding: 12px 20px; border-radius: var(--radius); font-weight: 600; display: inline-block; margin-top: 16px; }
+
+    section { margin-bottom: 60px; }
+    h2 { font-size: 2rem; margin-bottom: 24px; }
+
+    .about { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+    .about img { width: 180px; border-radius: 50%; border: 3px solid var(--accent); }
+    .about .bio { flex: 1; color: var(--muted); }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill { background: var(--card); padding: 8px 14px; border-radius: 999px; font-weight: 600; }
+
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .project { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+    .project img { width: 100%; height: 140px; object-fit: cover; }
+    .project-content { padding: 16px; }
+    .project-content h3 { margin: 0 0 8px; }
+    .project-content p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+    form { display: grid; gap: 12px; max-width: 500px; }
+    label { display: block; font-size: 0.9rem; margin-bottom: 4px; color: var(--muted); }
+    input, textarea { width: 100%; padding: 10px; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.1); background: var(--card); color: #e6eef6; }
+    button { background: var(--accent); color: #0f172a; padding: 12px; border: none; border-radius: var(--radius); font-weight: 600; cursor: pointer; }
+
+    footer { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.9rem; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 720px) { .about { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Your Name</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Hi, I'm Your Name</h1>
+      <p>A passionate developer creating beautiful and functional web experiences.</p>
+      <a href="#contact" class="btn">Get In Touch</a>
+    </section>
+
+    <section id="about" class="about">
+      <img src="https://via.placeholder.com/180" alt="Profile Picture">
+      <div class="bio">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce vitae urna imperdiet, commodo justo a, facilisis justo. Sed euismod, turpis nec posuere efficitur, sapien urna vestibulum orci, non pretium est ligula a erat.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">React</div>
+        <div class="skill">Node.js</div>
+        <div class="skill">Python</div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <div class="project">
+          <img src="https://via.placeholder.com/400x140" alt="Project 1">
+          <div class="project-content">
+            <h3>Project One</h3>
+            <p>A brief description of this project goes here.</p>
+          </div>
+        </div>
+        <div class="project">
+          <img src="https://via.placeholder.com/400x140" alt="Project 2">
+          <div class="project-content">
+            <h3>Project Two</h3>
+            <p>A brief description of this project goes here.</p>
+          </div>
+        </div>
+        <div class="project">
+          <img src="https://via.placeholder.com/400x140" alt="Project 3">
+          <div class="project-content">
+            <h3>Project Three</h3>
+            <p>A brief description of this project goes here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <form onsubmit="return onSubmit(event)">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Your Name" required>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Your message" required></textarea>
+
+        <button type="submit">Send Message</button>
+        <div id="formStatus" style="color: var(--muted); font-size: 0.85rem; margin-top: 6px;">Demo form — no messages sent.</div>
+      </form>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Your Name</div>
+      <div>
+        <a href="#">Twitter</a> • <a href="#">LinkedIn</a> • <a href="#">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function validateEmail(email){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function onSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+      if(!name || !email || !message){
+        status.textContent = 'Please complete all fields.';
+        return false;
+      }
+      if(!validateEmail(email)){
+        status.textContent = 'Enter a valid email address.';
+        return false;
+      }
+      status.textContent = 'Thanks — your message was received (demo).';
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
